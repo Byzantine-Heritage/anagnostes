@@ -338,6 +338,21 @@ table.par td{font-size:1.05rem}
 .cv-s.m{background:var(--hatch);border-color:var(--ink)}
 @media (max-width:600px){.cv{grid-template-columns:minmax(0,1fr) 12px;row-gap:2px}.cv-m{grid-column:1;grid-row:2}.cv-s{grid-column:2;grid-row:1/3}.cv.sub .cv-m{padding-left:1.4em}}
 
+/* flashcards */
+.fcrow{border-top:1px solid var(--rule);padding-top:18px}
+.fcrow p{max-width:62ch}
+.fc{appearance:none;display:grid;align-content:center;justify-items:center;gap:20px;width:100%;min-height:min(320px,46vh);padding:28px 20px;text-align:center;background:var(--paper);border:1.5px solid var(--ink);border-radius:3px;overflow-wrap:anywhere;outline-offset:3px}
+div.fc:focus{outline:none}
+button.fc{cursor:pointer}
+button.fc:hover{background:var(--wash)}
+.fc .fg{font-family:var(--greek);font-size:clamp(1.7rem,7vw,2.6rem);line-height:1.25}
+.fc .fm{font-size:var(--fs-l);line-height:1.4}
+.fc hr{width:64px;border:0;border-top:1.5px solid var(--red);margin:0}
+.fc.flip{animation:fcFlip .3s var(--ease)}
+@keyframes fcFlip{from{transform:perspective(900px) rotateX(-70deg);opacity:.2}}
+.fckeys{text-align:center}
+@media (hover:none){.fckeys{display:none}}
+
 /* ============ rubrication, vellum, motion ============ */
 /* Cinnabar marks what you have chosen and where you are (tabs, pressed controls, progress), plus what scribes rubricated: initials, verse numbers, titla. Ink marks actions; right/wrong stay ink/hatch. */
 .top{z-index:10}
@@ -4412,11 +4427,15 @@ Object.assign(UI.ru, {
   tab_vocab:'Лексика', vTitle:'Базовая лексика', lVocab:'Базовая лексика',
   vIntro:'Около 1100 самых частых слов древнегреческого языка: вместе они дают 80% всех словоупотреблений в текстах проекта Perseus. Список составлен по классическим авторам, но почти все эти слова постоянно встречаются и в Новом Завете, и у византийских писателей.',
   vKnown:(k,t) => 'Угадано с первой попытки: ' + k + ' из ' + t, vMistN:n => 'с ошибками: ' + n,
-  vSetup:'Тренировка', vCount:'Сколько вопросов', vOwn:'своё число', vDir:'Направление',
+  vSetup:'Тренировка', vCount:'Сколько слов', vOwn:'своё число', vDir:'Направление',
   vDirGM:'Греческий → значение', vDirMG:'Значение → греческий', vDirMix:'Вперемешку',
   vWords:'Какие слова', vAll:'Все', vLetters:'По буквам', vNew:'Ещё не угаданные', vMistakes:n => 'Мои ошибки (' + n + ')',
   vPos:'Часть речи', posV:'Глаголы', posN:'Существительные', posA:'Прилагательные', posO:'Прочие',
   vStart:n => 'Начать · ' + n + ' ' + ruPlural(n,'вопрос','вопроса','вопросов'), vPool:n => 'в выборке ' + n + ' ' + ruPlural(n,'слово','слова','слов'),
+  fcT:'Карточки', fcIntro:'Вспомните ответ, переверните карточку и честно отметьте, помнили ли вы слово. Забытое вернётся в этом же наборе, а выученное — через 1, 3, 7, 16 и 35 дней.',
+  fcStart:n => 'Карточки · ' + n, fcDue:n => 'Повторить сегодня · ' + n, fcStat:(t,l) => 'В изучении: ' + t + ' · закреплено: ' + l,
+  fcFlip:'Перевернуть', fcNo:'Не помню', fcYes:'Помню', fcAskM:'Что значит это слово?', fcAskG:'Как это по-гречески?',
+  fcK1:'Пробел — перевернуть', fcK2:'1 — не помню, 2 или пробел — помню',
   vNone:'Под эти условия не подходит ни одно слово', vList:'Список слов', vSearch:'Поиск: по-гречески или по значению',
   vFound:n => 'Найдено: ' + n, vNothing:'Ничего не найдено.',
   vSource:'Список: Wilfred E. Major, «Core Greek Vocabulary for the First Two Years of Greek», CPL Online, Winter 2008 (по частотности слов в корпусе Perseus). Явные опечатки исправлены; русские и немецкие значения добавлены для этого сайта. Отметки справа: чёрный квадрат — слово угадано с первой попытки, штриховка — была ошибка.'
@@ -4425,11 +4444,15 @@ Object.assign(UI.en, {
   tab_vocab:'Vocabulary', vTitle:'Core vocabulary', lVocab:'Core vocabulary',
   vIntro:'About 1,100 of the most frequent Ancient Greek words: together they make up 80% of all word occurrences in the texts of the Perseus Project. The list is based on classical authors, but nearly all of these words appear constantly in the New Testament and in Byzantine writers too.',
   vKnown:(k,t) => 'Right on the first try: ' + k + ' of ' + t, vMistN:n => 'with mistakes: ' + n,
-  vSetup:'Practice', vCount:'Number of questions', vOwn:'custom', vDir:'Direction',
+  vSetup:'Practice', vCount:'Number of words', vOwn:'custom', vDir:'Direction',
   vDirGM:'Greek → meaning', vDirMG:'Meaning → Greek', vDirMix:'Mixed',
   vWords:'Which words', vAll:'All', vLetters:'By letter', vNew:'Not yet known', vMistakes:n => 'My mistakes (' + n + ')',
   vPos:'Part of speech', posV:'Verbs', posN:'Nouns', posA:'Adjectives', posO:'Other',
   vStart:n => 'Start · ' + n + (n === 1 ? ' question' : ' questions'), vPool:n => n + (n === 1 ? ' word' : ' words') + ' selected',
+  fcT:'Flashcards', fcIntro:'Recall the answer, turn the card over and mark honestly whether you knew the word. Forgotten words come back in the same set, remembered ones after 1, 3, 7, 16 and 35 days.',
+  fcStart:n => 'Flashcards · ' + n, fcDue:n => 'Review today · ' + n, fcStat:(t,l) => 'Learning: ' + t + ' · well known: ' + l,
+  fcFlip:'Turn over', fcNo:'Forgot', fcYes:'Knew it', fcAskM:'What does this word mean?', fcAskG:'What is this in Greek?',
+  fcK1:'Space: turn over', fcK2:'1: forgot, 2 or space: knew it',
   vNone:'No words match these settings', vList:'Word list', vSearch:'Search in Greek or by meaning',
   vFound:n => n + ' found', vNothing:'Nothing found.',
   vSource:'List: Wilfred E. Major, “Core Greek Vocabulary for the First Two Years of Greek”, CPL Online, Winter 2008 (based on word frequency in the Perseus corpus). Obvious misprints corrected; Russian and German meanings added for this site. Marks on the right: black square — right on the first try, hatching — there was a mistake.'
@@ -4438,11 +4461,15 @@ Object.assign(UI.de, {
   tab_vocab:'Wortschatz', vTitle:'Grundwortschatz', lVocab:'Grundwortschatz',
   vIntro:'Rund 1100 der häufigsten altgriechischen Wörter: Zusammen machen sie 80 % aller Wortvorkommen in den Texten des Perseus-Projekts aus. Die Liste beruht auf klassischen Autoren, doch fast alle diese Wörter begegnen ständig auch im Neuen Testament und bei byzantinischen Schriftstellern.',
   vKnown:(k,t) => 'Beim ersten Versuch gewusst: ' + k + ' von ' + t, vMistN:n => 'mit Fehlern: ' + n,
-  vSetup:'Training', vCount:'Anzahl der Fragen', vOwn:'eigene Zahl', vDir:'Richtung',
+  vSetup:'Training', vCount:'Anzahl der Wörter', vOwn:'eigene Zahl', vDir:'Richtung',
   vDirGM:'Griechisch → Bedeutung', vDirMG:'Bedeutung → Griechisch', vDirMix:'Gemischt',
   vWords:'Welche Wörter', vAll:'Alle', vLetters:'Nach Buchstaben', vNew:'Noch nicht gewusst', vMistakes:n => 'Meine Fehler (' + n + ')',
   vPos:'Wortart', posV:'Verben', posN:'Substantive', posA:'Adjektive', posO:'Andere',
   vStart:n => 'Starten · ' + n + (n === 1 ? ' Frage' : ' Fragen'), vPool:n => n + (n === 1 ? ' Wort' : ' Wörter') + ' ausgewählt',
+  fcT:'Karteikarten', fcIntro:'Überlegen Sie sich die Antwort, drehen Sie die Karte um und geben Sie ehrlich an, ob Sie das Wort wussten. Vergessene Wörter kommen im selben Satz wieder, gewusste nach 1, 3, 7, 16 und 35 Tagen.',
+  fcStart:n => 'Karteikarten · ' + n, fcDue:n => 'Heute wiederholen · ' + n, fcStat:(t,l) => 'Im Lernen: ' + t + ' · gefestigt: ' + l,
+  fcFlip:'Umdrehen', fcNo:'Vergessen', fcYes:'Gewusst', fcAskM:'Was bedeutet dieses Wort?', fcAskG:'Wie heißt das auf Griechisch?',
+  fcK1:'Leertaste: umdrehen', fcK2:'1: vergessen, 2 oder Leertaste: gewusst',
   vNone:'Keine Wörter passen zu dieser Auswahl', vList:'Wortliste', vSearch:'Suche griechisch oder nach Bedeutung',
   vFound:n => n + ' gefunden', vNothing:'Nichts gefunden.',
   vSource:'Liste: Wilfred E. Major, „Core Greek Vocabulary for the First Two Years of Greek“, CPL Online, Winter 2008 (nach Worthäufigkeit im Perseus-Korpus). Offensichtliche Druckfehler korrigiert; russische und deutsche Bedeutungen für diese Seite ergänzt. Markierungen rechts: schwarzes Quadrat — beim ersten Versuch gewusst, Schraffur — es gab einen Fehler.'
@@ -4772,6 +4799,7 @@ function promptHead(x){ return '<p class="label">' + esc(x.label) + '</p><p clas
 function renderQ(){
   const it = cur(), x = it.x;
   S.ans = null; S.checked = false;
+  if (x.type === 'card') return renderCard(it, false);
   if (x.type === 'mc'){
     const two = x.opts.every(o => o.length < 26);
     sInner.innerHTML = promptHead(x) +
@@ -4918,7 +4946,7 @@ function renderEnd(){
   });
   foot('<button class="btn ghost" id="s-again" type="button">' + esc(U('again')) + '</button><button class="btn s-act" id="s-act" type="button">' + esc(U('finish')) + '</button>');
   $('#s-act').onclick = closeSession;
-  $('#s-again').onclick = () => { const c = S.cfg; openSession(Object.assign({}, c, {exercises:c.regen()})); };
+  $('#s-again').onclick = () => { const c = S.cfg, ex = c.regen(); if (!ex.length) return closeSession(); openSession(Object.assign({}, c, {exercises:ex})); };
 }
 function startLesson(id){
   const L = ALL.find(l => l.id === id); if (!L) return;
@@ -5180,6 +5208,60 @@ function vocabMark(id, ok, first){
   else if (!ok){ P.vm[id] = (P.vm[id] || 0) + 1; delete P.vk[id]; }
   saveP();
 }
+/* flashcards: spaced repetition, P.vc[id] = [step, next review date]; a step up only when the card was due */
+const FC_DAYS = [0, 1, 3, 7, 16, 35];
+P.vc = P.vc || {};
+function dayPlus(n){ const d = new Date(); d.setDate(d.getDate() + n); return ds(d); }
+const fcIsDue = e => !!P.vc[e.id] && P.vc[e.id][1] <= ds(new Date());
+const fcByDate = (a, b) => P.vc[a.id][1] < P.vc[b.id][1] ? -1 : P.vc[a.id][1] > P.vc[b.id][1] ? 1 : 0;
+const fcDueAll = () => CORE_Q.filter(fcIsDue);
+const cardEx = e => ({type:'card', e, dir:VS.dir === 'mix' ? (Math.random() < .5 ? 'gm' : 'mg') : VS.dir});
+/* due cards first, then new ones, then those whose date has not come yet */
+function genCards(){
+  const pool = shuffle(vocabPool()), n = Math.min(Math.max(1, VS.count | 0), pool.length);
+  const seen = pool.filter(e => P.vc[e.id]).sort(fcByDate);
+  return shuffle(seen.filter(fcIsDue).concat(pool.filter(e => !P.vc[e.id]), seen.filter(e => !fcIsDue(e))).slice(0, n)).map(cardEx);
+}
+const genDue = () => shuffle(fcDueAll()).map(cardEx);
+function startCards(gen){
+  const ex = gen(); if (!ex.length) return;
+  openSession({title:() => U('fcT'), exercises:ex, regen:gen});
+}
+function renderCard(it, open){
+  const x = it.x, e = x.e, gm = x.dir === 'gm';
+  const face = g => g ? '<span class="fg" lang="grc">' + esc(e.g) + '</span>' : '<span class="fm">' + rich(CM(e)) + '</span>';
+  S.open = open;
+  sInner.innerHTML = '<p class="label">' + esc(U('fcT')) + '</p><p class="s-prompt">' + esc(U(gm ? 'fcAskM' : 'fcAskG')) + '</p>' +
+    (open ? '<div class="fc flip" id="fc" tabindex="-1">' + face(gm) + '<hr>' + face(!gm) + '</div>' : '<button class="fc" id="fc" type="button">' + face(gm) + '</button>') +
+    '<p class="meta fckeys">' + esc(U(open ? 'fcK2' : 'fcK1')) + '</p>';
+  if (open){
+    foot('<button class="btn ghost" id="fc-no" type="button">' + esc(U('fcNo')) + '</button><button class="btn s-act" id="fc-yes" type="button">' + esc(U('fcYes')) + '</button>');
+    $('#fc-no').onclick = () => cardMark(false);
+    $('#fc-yes').onclick = () => cardMark(true);
+  } else {
+    foot('<button class="btn s-act" id="s-act" type="button">' + esc(U('fcFlip')) + '</button>');
+    $('#s-act').onclick = $('#fc').onclick = () => renderCard(it, true);
+  }
+  $('#fc').focus({preventScroll:true});
+}
+function cardMark(ok){
+  const it = cur(), id = it.x.e.id, c = P.vc[id];
+  it.tries++;
+  if (!ok){ P.vc[id] = [0, dayPlus(0)]; S.queue.push(it); }
+  else {
+    if (!c || fcIsDue(it.x.e)){ const k = Math.min((c ? c[0] : 0) + 1, FC_DAYS.length - 1); P.vc[id] = [k, dayPlus(FC_DAYS[k])]; }
+    S.done++; if (it.tries === 1) S.first++;
+  }
+  saveP(); next();
+}
+function cardKey(e){
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const go = e.key === ' ' || e.key === 'Enter', b = e.target.closest && e.target.closest('button');
+  if (go && b) return; /* a focused button handles the key itself */
+  if (!S.open){ if (go){ e.preventDefault(); renderCard(cur(), true); } return; }
+  if (e.key === '1'){ e.preventDefault(); cardMark(false); }
+  else if (e.key === '2' || go){ e.preventDefault(); cardMark(true); }
+}
 function vseg(name, val, items, label){
   return '<div class="seg" role="group" aria-label="' + esc(label) + '">' + items.map(([v, l, dis]) => '<button type="button" data-v-' + name + '="' + v + '" aria-pressed="' + (String(val) === String(v)) + '"' + (dis ? ' disabled' : '') + '>' + esc(l) + '</button>').join('') + '</div>';
 }
@@ -5188,11 +5270,13 @@ function vocabMeta(){
   const b = $('#v-start'), m = $('#v-meta');
   if (b){ b.disabled = !pool; b.textContent = pool ? U('vStart', n) : U('begin'); }
   if (m) m.textContent = pool ? U('vPool', pool) : U('vNone');
+  const f = $('#fc-start');
+  if (f){ f.disabled = !pool; f.textContent = pool ? U('fcStart', n) : U('fcT'); }
   $$('[data-v-count]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.vCount === VS.count)));
 }
 function drawVocabSetup(){
   const box = $('#vsetup'); if (!box) return;
-  const mist = Object.keys(P.vm).length;
+  const mist = Object.keys(P.vm).length, seen = Object.values(P.vc), due = fcDueAll().length;
   box.innerHTML =
     '<div class="vrow"><p class="label">' + esc(U('vCount')) + '</p><div class="vcount">' +
       vseg('count', VS.count, [[10,'10'],[20,'20'],[50,'50'],[100,'100']], U('vCount')) +
@@ -5201,7 +5285,10 @@ function drawVocabSetup(){
     '<div class="vrow"><p class="label">' + esc(U('vWords')) + '</p>' + vseg('src', VS.src, [['all', U('vAll')], ['letters', U('vLetters')], ['new', U('vNew')], ['mist', U('vMistakes', mist), !mist]], U('vWords')) +
       (VS.src === 'letters' ? '<div class="vletters" role="group" aria-label="' + esc(U('vLetters')) + '">' + GR_ABC.map(l => '<button type="button" data-v-let="' + l + '" aria-pressed="' + VS.letters.includes(l) + '">' + l + '</button>').join('') + '</div>' : '') + '</div>' +
     '<div class="vrow"><p class="label">' + esc(U('vPos')) + '</p>' + vseg('pos', VS.pos, [['all', U('vAll')], ['v', U('posV')], ['n', U('posN')], ['a', U('posA')], ['o', U('posO')]], U('vPos')) + '</div>' +
-    '<div class="vact"><button class="btn" id="v-start" type="button" data-v-start></button><span class="meta" id="v-meta"></span></div>';
+    '<div class="vact"><button class="btn" id="v-start" type="button" data-v-start></button><button class="btn" id="fc-start" type="button" data-fc-start></button><span class="meta" id="v-meta"></span></div>' +
+    '<div class="vrow fcrow"><p class="label">' + esc(U('fcT')) + '</p><p class="meta">' + esc(U('fcIntro')) + '</p>' +
+      (seen.length ? '<p class="meta">' + esc(U('fcStat', seen.length, seen.filter(c => c[0] >= 4).length)) + '</p>' : '') +
+      (due ? '<button class="btn ghost" type="button" data-fc-due>' + esc(U('fcDue', due)) + '</button>' : '') + '</div>';
   const ci = $('#v-count');
   ci.addEventListener('input', () => { const v = parseInt(ci.value, 10); if (v > 0){ VS.count = Math.min(v, CORE_Q.length); saveVS(); vocabMeta(); } });
   ci.addEventListener('change', () => { ci.value = VS.count; });
@@ -5244,6 +5331,8 @@ function vocabClick(t){
   if (d.vLet){ const i = VS.letters.indexOf(d.vLet); if (i < 0) VS.letters.push(d.vLet); else VS.letters.splice(i, 1); saveVS(); t.setAttribute('aria-pressed', String(i < 0)); vocabMeta(); return true; }
   if (d.vPos){ VS.pos = d.vPos; saveVS(); drawVocabSetup(); return true; }
   if (t.hasAttribute('data-v-start')){ startVocab(); return true; }
+  if (t.hasAttribute('data-fc-start')){ startCards(genCards); return true; }
+  if (t.hasAttribute('data-fc-due')){ startCards(genDue); return true; }
   if (d.vJump){ const h = document.getElementById('cvh-' + d.vJump); if (h) h.scrollIntoView({block:'start', behavior:reduced() ? 'auto' : 'smooth'}); return true; }
   return false;
 }
@@ -5387,6 +5476,7 @@ main.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (!S){ if (e.key === 'Escape') closeGloss(); return; }
   if (e.key === 'Escape'){ closeSession(); return; }
+  if (S.state === 'q' && cur().x.type === 'card') return cardKey(e);
   if (e.key === 'Enter'){ const a = $('#s-act'); if (a && !a.disabled){ e.preventDefault(); a.click(); } return; }
   if (S.state === 'q' && !S.checked && /^[1-9]$/.test(e.key)){
     const btns = $$('[data-opt]', sInner).filter(b => !b.classList.contains('ghost'));
