@@ -55,9 +55,7 @@ p{margin:0}
 .tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:8px 10px 10px;cursor:pointer;color:var(--ink-2);font-weight:500}
 .tab:hover{color:var(--ink)}
 .tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
-.stats{margin-left:auto;display:flex;gap:12px;padding-bottom:12px;font-size:var(--fs-s);color:var(--ink-2);font-variant-numeric:tabular-nums}
-.stats b{color:var(--ink);font-weight:600}
-@media (min-width:720px){.top{position:sticky;top:env(safe-area-inset-top,0px)}.tabs{order:0;flex-basis:auto}.top-in{padding-top:14px;column-gap:24px}.tab{padding:8px 8px 10px}.stats{gap:18px}}
+@media (min-width:720px){.top{position:sticky;top:env(safe-area-inset-top,0px)}.tabs{order:0;flex-basis:auto}.top-in{padding-top:14px;column-gap:24px}.tab{padding:8px 8px 10px}}
 
 .wrap{max-width:1040px;margin:0 auto;padding-inline:16px;padding-block:28px 72px}
 .foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:var(--fs-s);color:var(--ink-2);max-width:62ch}
@@ -103,15 +101,20 @@ p{margin:0}
 .seg button{appearance:none;flex:1 1 auto;background:var(--paper);border:0;padding:7px 12px;cursor:pointer;font-size:var(--fs-s);font-weight:500}
 .seg button:hover{background:var(--wash)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.filters{margin-top:22px}
-.tlist{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
-.trow{appearance:none;background:none;border:0;border-bottom:1px solid var(--rule);width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:16px 0}
+/* texts: collapsed categories, titles only */
+.tcats{margin-top:24px;border-top:1px solid var(--ink)}
+.tcat{border-bottom:1px solid var(--rule)}
+.tcat summary{display:flex;align-items:baseline;gap:12px;padding:16px 0;cursor:pointer;list-style:none;font-size:var(--fs-l);font-weight:600}
+.tcat summary::-webkit-details-marker{display:none}
+.tcat summary .meta{font-weight:400}
+.tcat summary::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 0 auto;border:solid var(--ink-2);border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
+.tcat[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.tcat summary:hover{background:var(--wash)}
+.tlist{list-style:none;margin:0;padding:0 0 0 18px}
+.trow{appearance:none;background:none;border:0;width:100%;text-align:left;cursor:pointer;padding:10px 0}
 .trow:hover{background:var(--wash)}
-.tr-gr{font-family:var(--greek);font-size:var(--fs-l);font-weight:700}
-.tr-ru{font-weight:500}
-.tr-bl{color:var(--ink-2);font-size:var(--fs-s)}
-.tr-cat{order:-1}
-@media (min-width:720px){.trow{grid-template-columns:11rem minmax(0,1fr);column-gap:20px}.tr-cat{order:0;grid-row:1/4;padding-top:6px}}
+.tcat>.btn{margin:10px 0 20px 18px}
+.tv-bl{color:var(--ink-2);font-size:var(--fs-s);margin-top:8px;max-width:62ch}
 
 .back{appearance:none;background:none;border:0;padding:0;cursor:pointer;color:var(--ink-2);font-size:var(--fs-s)}
 .back:hover{color:var(--ink)}
@@ -250,14 +253,12 @@ table.par td{font-size:1.05rem}
 
 .end{text-align:center;display:grid;gap:14px;justify-items:center;padding-top:6vh}
 .end-t{font-family:var(--greek);font-size:clamp(3rem,12vw,5rem);line-height:1;font-weight:700}
-.end-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);width:100%;max-width:440px;margin-top:10px}
+.end-grid{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);width:100%;max-width:440px;margin-top:10px}
 .end-grid div{padding:14px 6px}
-.end-grid div+div{border-left:1px solid var(--rule)}
 .end-grid b{display:block;font-size:var(--fs-xl);font-variant-numeric:tabular-nums}
 
 /* header controls */
 .hdr-r{margin-left:auto;display:flex;align-items:center;gap:12px;padding-bottom:10px}
-.hdr-r .stats{margin-left:0;padding-bottom:0}
 .theme-btn{appearance:none;background:var(--paper);border:1px solid var(--ink);width:32px;height:32px;display:grid;place-items:center;cursor:pointer;color:var(--ink);border-radius:2px;flex:none}
 .theme-btn:hover{background:var(--wash)}
 .tabs{overflow-x:auto;scrollbar-width:none}
@@ -294,7 +295,6 @@ table.par td{font-size:1.05rem}
 }
 .tog[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .tog[aria-pressed="true"]:hover{background:var(--ink);opacity:.88}
-.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .s-title{font-size:var(--fs-xxl);line-height:1.1;font-weight:600}
 
 /* language switch */
@@ -303,7 +303,7 @@ table.par td{font-size:1.05rem}
 .lang button+button{border-left:1px solid var(--rule)}
 .lang button:hover{color:var(--ink)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-@media (max-width:719px){.hdr-r{gap:8px}.stats{gap:10px}}
+@media (max-width:719px){.hdr-r{gap:8px}}
 @media (max-width:400px){.tab{padding:8px 6px 10px;font-size:.95rem}}
 @media (max-width:719px){.tabs{flex-wrap:wrap;overflow:visible}}
 
@@ -363,9 +363,6 @@ button.fc:hover{background:var(--wash)}
 .wrap{position:relative;z-index:1}
 .brand{flex-direction:row;align-items:center;gap:10px}
 .brand-t{display:flex;flex-direction:column}
-.mono{width:32px;height:32px;flex:none;display:block}
-.mono rect{fill:var(--red)}
-.mono path{stroke:var(--paper);fill:none}
 
 /* tab indicator */
 .tabs{position:relative}
@@ -393,30 +390,6 @@ button.fc:hover{background:var(--wash)}
 .chip.sel{background:var(--red);border-color:var(--red);color:var(--paper)}
 .mi.sel{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
 .w.on{background:var(--red);color:var(--paper)}
-
-/* manuscript in the margins: one minuscule column per side, set well clear of the reading column.
-   Minuscule (9th c. on): lower-case hand with breathings and accents, words mostly separated,
-   καί often written as the compendium ϗ, nomina sacra still under a titlo, initials in red set out into the margin (ekthesis). */
-.ms{display:none}
-@supports (color:color-mix(in srgb,red 50%,blue)){
-  .ms{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;animation:msIn 1.6s ease both;
-    --gap:6rem;--msw:clamp(7.5rem,calc((100vw - 1040px) / 2 - 8rem),17rem);
-    font-family:var(--greek);font-style:italic;font-size:1.14rem;line-height:1.8;
-    color:color-mix(in srgb,var(--ink) 12%,transparent)}
-  .ms-col{position:absolute;top:0;height:100vh;width:var(--msw);overflow:hidden;
-    -webkit-mask-image:linear-gradient(transparent 0,transparent 4.5rem,#000 10rem,#000 calc(100% - 7rem),transparent 100%);
-    mask-image:linear-gradient(transparent 0,transparent 4.5rem,#000 10rem,#000 calc(100% - 7rem),transparent 100%)}
-  .ms-in{padding-top:6.5rem;overflow-wrap:break-word}
-  .ms-l{left:calc(50% - 520px - var(--gap) - var(--msw))}
-  .ms-r{left:calc(50% + 520px + var(--gap))}
-  .ms p{margin:0 0 1.3em;padding-left:1.15em;text-indent:-1.15em}
-  .ms b{font-style:normal;font-weight:700;font-size:2em;line-height:0;color:color-mix(in srgb,var(--red) 34%,transparent)}
-  .ms .ns{text-decoration-color:color-mix(in srgb,var(--red) 32%,transparent)}
-  @media (max-width:1499px){.ms{--gap:4.5rem;--msw:max(6rem,calc((100vw - 1040px) / 2 - 5.75rem));font-size:.98rem}}
-  /* narrower screens have no real margin: no background, so it never sits behind the text */
-  @media (max-width:1399px){.ms{display:none}}
-}
-@keyframes msIn{from{opacity:0}}
 
 /* verse of the day */
 .vod{display:grid;gap:12px;padding:6px 0 30px;margin-bottom:30px;border-bottom:1px solid var(--ink)}
@@ -487,10 +460,9 @@ button.fc:hover{background:var(--wash)}
 <style>html,body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
-<div class="ms" id="ms" aria-hidden="true"></div>
 <header class="top">
   <div class="top-in">
-    <div class="brand"><svg class="mono" viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="3"/><path d="M11 6.5h14M11 5v3M25 5v3" stroke-width="1.6"/><path d="M10.5 29L18 10.5 25.5 29" stroke-width="3" stroke-linejoin="miter"/><path d="M13.6 22.5h8.8" stroke-width="2.4"/></svg><div class="brand-t"><b>Ἀναγνώστης</b><span>Byzantine Heritage</span></div></div>
+    <div class="brand"><div class="brand-t"><b>Ἀναγνώστης</b><span>Byzantine Heritage</span></div></div>
     <nav class="tabs" aria-label="Разделы">
       <button class="tab" data-tab="lessons" type="button">Уроки</button>
       <button class="tab" data-tab="texts" type="button">Тексты</button>
@@ -500,7 +472,6 @@ button.fc:hover{background:var(--wash)}
       <i class="tab-ind" aria-hidden="true"></i>
     </nav>
     <div class="hdr-r">
-      <div class="stats" id="stats"></div>
       <div class="lang" role="group" aria-label="Язык"><button type="button" data-lang="ru" lang="ru" title="Русский">RU</button><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="de" lang="de" title="Deutsch">DE</button></div>
       <button class="theme-btn" id="theme" type="button" aria-label="Тёмная тема" title="Тёмная тема"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
     </div>
@@ -3066,13 +3037,13 @@ function ruPlural(n, one, few, many){ const a = n % 10, b = n % 100; if (a === 1
 const UI = {
 ru: {
   tab_lessons:'Уроки', tab_texts:'Тексты', tab_paleo:'Палеография', tab_tables:'Таблицы', nav:'Разделы', langLabel:'Язык',
-  streak:'Серия', xp:'Опыт', days:n => ruPlural(n,'день','дня','дней'), dark:'Тёмная тема', light:'Светлая тема',
+  dark:'Тёмная тема', light:'Светлая тема',
   next:'Следующий урок', startHere:'С чего начать', startLesson:'Начать урок', review:'Повторение',
   doneN:(d,t) => 'Пройдено уроков: ' + d + ' из ' + t,
   footLessons:'Прогресс хранится только в этом браузере. Задания каждый раз перемешиваются; ошибки повторяются в конце урока.',
   textsTitle:'Тексты',
-  textsIntro:'Евангелие, Септуагинта, жития, отцы Церкви, гимнография, частные письма, надписи, историография и народная поэзия с переводом. Нажмите на любое слово, чтобы увидеть его форму и значение. Библейские тексты можно сравнить с церковнославянским переводом, а любой текст — показать «как в рукописи».',
-  all:'Все',
+  textsIntro:'Нажмите на любое слово, чтобы увидеть его форму и значение. Библейские тексты можно сравнить с церковнославянским переводом, а любой текст — показать «как в рукописи».',
+  
   footTexts:'Новый Завет — по Патриаршему изданию (Константинополь, 1904); Септуагинта и церковнославянская Елизаветинская Библия — по электронным текстам проекта Ponomar; Житие Антония — по изданию Миня (PG 26). Переводы — учебные и буквальные; в Новом Завете русский перевод следует Синодальному там, где тот точно передаёт греческий текст. Для научного цитирования сверяйте с критическими изданиями.',
   back:'← Все тексты', viewLabel:'Вид текста', modeSide:'Рядом', modeUnder:'Под текстом', modeNone:'Без перевода', modeUncial:'Как в рукописи',
   cs:'Церковнославянский', practiceText:'Упражнения по тексту', practiceCat:'Упражнения по всему разделу',
@@ -3087,7 +3058,7 @@ ru: {
   closeLesson:'Закрыть урок', tasks:n => n + ' ' + ruPlural(n,'задание','задания','заданий'), begin:'Начать', dontKnow:'Не знаю', check:'Проверить', next2:'Дальше',
   correct:'Верно', notQuite:'Не совсем', rightIs:x => 'Правильно: ' + x + '.', comesBack:' Задание вернётся в конце урока.',
   pairsOk:'Все пары найдены без ошибок.', pairsErr:n => 'Ошибок: ' + n + '.', pickHint:'Выберите слово слева, затем значение справа', tapWords:'Нажимайте на слова по порядку',
-  doneTitle:t => t + ' — готово', firstTry:'с первой попытки', xpGain:'опыт', daysRow:n => ruPlural(n,'день','дня','дней') + ' подряд', again:'Ещё раз', finish:'Готово',
+  doneTitle:t => t + ' — готово', firstTry:'с первой попытки', again:'Ещё раз', finish:'Готово',
   lLetter:'Буква', pLetter:'Как называется эта буква и как она читается?', pLetterRev:'Какая буква так называется и так читается?',
   lReading:'Чтение', pReading:'Как читается это слово?', lWord:'Слово', pWordMean:'Что значит это слово?', pWordSay:'Как это сказать по-гречески?',
   lPairs:'Пары', pPairs:'Найдите пары', lGap:'Пропуск', pGap:'Вставьте пропущенное слово', lBuild:'Сборка фразы', pBuild:'Соберите фразу по-гречески',
@@ -3103,13 +3074,13 @@ ru: {
 },
 en: {
   tab_lessons:'Lessons', tab_texts:'Texts', tab_paleo:'Palaeography', tab_tables:'Tables', nav:'Sections', langLabel:'Language',
-  streak:'Streak', xp:'XP', days:n => n === 1 ? 'day' : 'days', dark:'Dark theme', light:'Light theme',
+  dark:'Dark theme', light:'Light theme',
   next:'Next lesson', startHere:'Start here', startLesson:'Start lesson', review:'Review',
   doneN:(d,t) => 'Lessons completed: ' + d + ' of ' + t,
   footLessons:'Progress is stored only in this browser. Exercises are shuffled every time; mistakes come back at the end of a lesson.',
   textsTitle:'Texts',
-  textsIntro:'Gospel, Septuagint, saints’ Lives, Church Fathers, hymnography, private letters, inscriptions, historiography and vernacular poetry with translation. Tap any word to see its form and meaning. Biblical texts can be compared with the Church Slavonic version, and any text can be shown “as in a manuscript”.',
-  all:'All',
+  textsIntro:'Tap any word to see its form and meaning. Biblical texts can be compared with the Church Slavonic version, and any text can be shown “as in a manuscript”.',
+  
   footTexts:'New Testament: Patriarchal edition (Constantinople, 1904); Septuagint and the Church Slavonic Elizabeth Bible: digital texts of the Ponomar Project; Life of Antony: Migne’s edition (PG 26). Translations are literal study translations. For scholarly citation, check the critical editions.',
   back:'← All texts', viewLabel:'Text view', modeSide:'Side by side', modeUnder:'Below', modeNone:'No translation', modeUncial:'As in a manuscript',
   cs:'Church Slavonic', practiceText:'Practise this text', practiceCat:'Practise the whole section',
@@ -3124,7 +3095,7 @@ en: {
   closeLesson:'Close lesson', tasks:n => n + (n === 1 ? ' exercise' : ' exercises'), begin:'Start', dontKnow:'I don’t know', check:'Check', next2:'Continue',
   correct:'Correct', notQuite:'Not quite', rightIs:x => 'Answer: ' + x + '.', comesBack:' This exercise will come back at the end.',
   pairsOk:'All pairs found without mistakes.', pairsErr:n => 'Mistakes: ' + n + '.', pickHint:'Pick a word on the left, then its meaning on the right', tapWords:'Tap the words in order',
-  doneTitle:t => t + ' — done', firstTry:'first try', xpGain:'XP', daysRow:n => (n === 1 ? 'day' : 'days') + ' in a row', again:'Again', finish:'Done',
+  doneTitle:t => t + ' — done', firstTry:'first try', again:'Again', finish:'Done',
   lLetter:'Letter', pLetter:'What is this letter called and how is it read?', pLetterRev:'Which letter has this name and sound?',
   lReading:'Reading', pReading:'How is this word read?', lWord:'Word', pWordMean:'What does this word mean?', pWordSay:'How do you say this in Greek?',
   lPairs:'Pairs', pPairs:'Match the pairs', lGap:'Gap', pGap:'Fill in the missing word', lBuild:'Build the sentence', pBuild:'Put the Greek sentence together',
@@ -3140,13 +3111,13 @@ en: {
 },
 de: {
   tab_lessons:'Lektionen', tab_texts:'Texte', tab_paleo:'Paläographie', tab_tables:'Tabellen', nav:'Bereiche', langLabel:'Sprache',
-  streak:'Serie', xp:'XP', days:n => n === 1 ? 'Tag' : 'Tage', dark:'Dunkles Design', light:'Helles Design',
+  dark:'Dunkles Design', light:'Helles Design',
   next:'Nächste Lektion', startHere:'Hier beginnen', startLesson:'Lektion starten', review:'Wiederholung',
   doneN:(d,t) => 'Abgeschlossene Lektionen: ' + d + ' von ' + t,
   footLessons:'Der Fortschritt wird nur in diesem Browser gespeichert. Die Aufgaben werden jedes Mal gemischt; Fehler kommen am Ende der Lektion wieder.',
   textsTitle:'Texte',
-  textsIntro:'Evangelium, Septuaginta, Heiligenviten, Kirchenväter, Hymnographie, Privatbriefe, Inschriften, Geschichtsschreibung und volkssprachliche Dichtung mit Übersetzung. Tippen Sie auf ein Wort, um Form und Bedeutung zu sehen. Biblische Texte lassen sich mit der kirchenslavischen Fassung vergleichen, und jeder Text kann „wie in der Handschrift“ angezeigt werden.',
-  all:'Alle',
+  textsIntro:'Tippen Sie auf ein Wort, um Form und Bedeutung zu sehen. Biblische Texte lassen sich mit der kirchenslavischen Fassung vergleichen, und jeder Text kann „wie in der Handschrift“ angezeigt werden.',
+  
   footTexts:'Neues Testament: Patriarchatsausgabe (Konstantinopel 1904); Septuaginta und kirchenslavische Elisabeth-Bibel: digitale Texte des Ponomar-Projekts; Vita Antonii: Ausgabe von Migne (PG 26). Die Übersetzungen sind wörtliche Studienübersetzungen. Für wissenschaftliche Zitate die kritischen Ausgaben prüfen.',
   back:'← Alle Texte', viewLabel:'Textansicht', modeSide:'Nebeneinander', modeUnder:'Darunter', modeNone:'Ohne Übersetzung', modeUncial:'Wie in der Handschrift',
   cs:'Kirchenslavisch', practiceText:'Übungen zum Text', practiceCat:'Übungen zum ganzen Bereich',
@@ -3161,7 +3132,7 @@ de: {
   closeLesson:'Lektion schließen', tasks:n => n + (n === 1 ? ' Aufgabe' : ' Aufgaben'), begin:'Starten', dontKnow:'Weiß ich nicht', check:'Prüfen', next2:'Weiter',
   correct:'Richtig', notQuite:'Nicht ganz', rightIs:x => 'Richtig: ' + x + '.', comesBack:' Die Aufgabe kommt am Ende wieder.',
   pairsOk:'Alle Paare ohne Fehler gefunden.', pairsErr:n => 'Fehler: ' + n + '.', pickHint:'Wählen Sie links ein Wort, dann rechts die Bedeutung', tapWords:'Tippen Sie die Wörter der Reihe nach an',
-  doneTitle:t => t + ' — geschafft', firstTry:'beim ersten Versuch', xpGain:'XP', daysRow:n => (n === 1 ? 'Tag' : 'Tage') + ' in Folge', again:'Noch einmal', finish:'Fertig',
+  doneTitle:t => t + ' — geschafft', firstTry:'beim ersten Versuch', again:'Noch einmal', finish:'Fertig',
   lLetter:'Buchstabe', pLetter:'Wie heißt dieser Buchstabe und wie wird er gelesen?', pLetterRev:'Welcher Buchstabe hat diesen Namen und Laut?',
   lReading:'Lesen', pReading:'Wie wird dieses Wort gelesen?', lWord:'Wort', pWordMean:'Was bedeutet dieses Wort?', pWordSay:'Wie sagt man das auf Griechisch?',
   lPairs:'Paare', pPairs:'Finden Sie die Paare', lGap:'Lücke', pGap:'Setzen Sie das fehlende Wort ein', lBuild:'Satzbau', pBuild:'Bilden Sie den griechischen Satz',
@@ -4623,16 +4594,9 @@ function distract(pool, ans, n, fallback){
 const KEY = 'anagnostes.v1';
 let P = {};
 try { P = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { P = {}; }
-P.done = P.done || {}; P.xp = P.xp || 0; P.streak = P.streak || 0; P.last = P.last || '';
+P.done = P.done || {};
 function saveP(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e) {} }
 function ds(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-function yesterday(){ const d = new Date(); d.setDate(d.getDate() - 1); return ds(d); }
-function bumpStreak(){ const t = ds(new Date()); if (P.last === t) return; P.streak = (P.last === yesterday()) ? P.streak + 1 : 1; P.last = t; }
-function streakNow(){ return (P.last === ds(new Date()) || P.last === yesterday()) ? P.streak : 0; }
-function updateStats(){
-  const s = streakNow();
-  $('#stats').innerHTML = '<span>' + esc(U('streak')) + ' <b>' + s + '</b> ' + esc(U('days', s)) + '</span><span>' + esc(U('xp')) + ' <b>' + P.xp + '</b></span>';
-}
 
 /* ---------- exercise generators ---------- */
 function mcEx(o){ return Object.assign({type:'mc'}, o); }
@@ -4929,19 +4893,16 @@ function next(){
 }
 function renderEnd(){
   const acc = S.total ? Math.round(100 * S.first / S.total) : 100;
-  const gain = S.first + (S.cfg.lesson ? 5 : 2);
   if (!S.saved){
     S.saved = true;
-    P.xp += gain; bumpStreak();
     if (S.cfg.lesson){ const id = S.cfg.lesson.id; P.done[id] = Math.max(P.done[id] || 0, acc); }
-    saveP(); updateStats();
+    saveP();
   }
-  const s = streakNow();
   sInner.innerHTML = '<div class="end"><p class="end-t" aria-label="Τέλος">' + Array.from('Τέλος').map((c, i) => '<span style="animation-delay:' + (i * 70) + 'ms">' + c + '</span>').join('') + '</p><p class="s-prompt">' + esc(U('doneTitle', S.cfg.title())) + '</p>' +
-    '<div class="end-grid"><div><b data-n="' + acc + '" data-s="%">' + acc + '%</b><span class="label">' + esc(U('firstTry')) + '</span></div><div><b data-n="' + gain + '" data-p="+">+' + gain + '</b><span class="label">' + esc(U('xpGain')) + '</span></div><div><b>' + s + '</b><span class="label">' + esc(U('daysRow', s)) + '</span></div></div></div>';
+    '<div class="end-grid"><div><b data-n="' + acc + '" data-s="%">' + acc + '%</b><span class="label">' + esc(U('firstTry')) + '</span></div></div></div>';
   if (!reduced()) $$('.end-grid b[data-n]', sInner).forEach(b => {
-    const to = +b.dataset.n, p = b.dataset.p || '', sf = b.dataset.s || '', t0 = performance.now();
-    const step = now => { const k = Math.min(1, (now - t0) / 750), e = 1 - Math.pow(1 - k, 3); b.textContent = p + Math.round(to * e) + sf; if (k < 1) requestAnimationFrame(step); };
+    const to = +b.dataset.n, sf = b.dataset.s || '', t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 750), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(to * e) + sf; if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   });
   foot('<button class="btn ghost" id="s-again" type="button">' + esc(U('again')) + '</button><button class="btn s-act" id="s-act" type="button">' + esc(U('finish')) + '</button>');
@@ -5022,7 +4983,7 @@ $('#s-x').onclick = closeSession;
 
 /* ---------- views ---------- */
 const main = $('#main');
-const R = {cat:'all', text:null, mode:'side', cs:true};
+const R = {open:new Set(), text:null, mode:'side', cs:true};
 function lessonRow(L){
   const d = P.done[L.id];
   return '<li><button class="lrow" type="button" data-start="' + L.id + '"><span class="mark' + (d != null ? ' on' : '') + '" aria-hidden="true"></span>' +
@@ -5061,12 +5022,13 @@ function renderLessons(){
 }
 function renderTexts(){
   if (R.text) return renderText(TEXTS.find(t => t.id === R.text));
-  const cats = [['all', U('all')]].concat(Object.keys(CATS).map(k => [k, T(CATS[k])]));
-  const list = TEXTS.filter(t => R.cat === 'all' || t.cat === R.cat);
   main.innerHTML = '<header class="intro-h"><h1>' + esc(U('textsTitle')) + '</h1><p>' + esc(U('textsIntro')) + '</p></header>' +
-    '<div class="filters"><div class="seg" role="group" aria-label="' + esc(U('nav')) + '">' + cats.map(c => '<button type="button" data-cat="' + c[0] + '" aria-pressed="' + (R.cat === c[0]) + '">' + esc(c[1]) + '</button>').join('') + '</div>' +
-    (R.cat !== 'all' ? '<button class="btn ghost sm" type="button" data-catpractice="' + R.cat + '">' + esc(U('practiceCat')) + '</button>' : '') + '</div>' +
-    '<ul class="tlist">' + list.map(t => '<li><button class="trow" type="button" data-text="' + t.id + '"><span class="tr-cat label">' + esc(T(CATS[t.cat])) + (t.v.some(v => v[4]) ? ' · ' + esc(U('cs')) : '') + '</span><span class="tr-gr">' + esc(t.gr) + '</span><span class="tr-ru">' + esc(T(t.title)) + '</span><span class="tr-bl">' + rich(T(t.bl)) + '</span></button></li>').join('') + '</ul>' +
+    '<div class="tcats">' + Object.keys(CATS).map(c => {
+      const list = TEXTS.filter(t => t.cat === c);
+      return !list.length ? '' : '<details class="tcat" data-c="' + c + '"' + (R.open.has(c) ? ' open' : '') + '><summary><span>' + esc(T(CATS[c])) + '</span><span class="meta">' + list.length + '</span></summary>' +
+        '<ul class="tlist">' + list.map(t => '<li><button class="trow" type="button" data-text="' + t.id + '"><span class="tr-ru">' + esc(T(t.title)) + '</span></button></li>').join('') + '</ul>' +
+        '<button class="btn ghost sm" type="button" data-catpractice="' + c + '">' + esc(U('practiceCat')) + '</button></details>';
+    }).join('') + '</div>' +
     '<p class="foot">' + esc(U('footTexts')) + '</p>';
 }
 function iniHtml(s){ const a = Array.from(s); let i = 0; while (i < a.length && /[\s«“"(]/.test(a[i])) i++; if (i >= a.length) return esc(s); let j = i + 1; while (j < a.length && /[\u0300-\u036F\u0483-\u0489]/.test(a[j])) j++; return esc(a.slice(0, i).join('')) + '<span class="ini">' + esc(a.slice(i, j).join('')) + '</span>' + esc(a.slice(j).join('')); }
@@ -5079,6 +5041,7 @@ function wordsHtml(s, ini){
 }
 function renderText(T0){
   const modes = [['side', U('modeSide')], ['under', U('modeUnder')], ['none', U('modeNone')], ['uncial', U('modeUncial')]];
+  R.open.add(T0.cat);
   const uc = R.mode === 'uncial', hasCs = T0.v.some(v => v[4]), showCs = hasCs && R.cs;
   let vs = '', first = true;
   T0.v.forEach(v => {
@@ -5092,7 +5055,7 @@ function renderText(T0){
       '<p class="ve">' + esc(TV(v)) + '</p></div>';
   });
   main.innerHTML = '<button class="back" type="button" data-back>' + esc(U('back')) + '</button>' +
-    '<header class="tv-h"><p class="label">' + esc(T(CATS[T0.cat])) + '</p><h1>' + esc(T0.gr) + '</h1><p class="tv-ru">' + esc(T(T0.title)) + '</p></header>' +
+    '<header class="tv-h"><p class="label">' + esc(T(CATS[T0.cat])) + '</p><h1>' + esc(T0.gr) + '</h1><p class="tv-ru">' + esc(T(T0.title)) + '</p><p class="tv-bl">' + rich(T(T0.bl)) + '</p></header>' +
     '<div class="tv-tools"><div class="seg" role="group" aria-label="' + esc(U('viewLabel')) + '">' + modes.map(m => '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + (R.mode === m[0]) + '">' + esc(m[1]) + '</button>').join('') + '</div>' +
     (hasCs ? '<button class="btn ghost sm tog" type="button" data-cs aria-pressed="' + R.cs + '">' + esc(U('cs')) + '</button>' : '') +
     '<button class="btn ghost sm" type="button" data-practice="' + T0.id + '">' + esc(U('practiceText')) + '</button></div>' +
@@ -5386,33 +5349,6 @@ function moveInd(){
 window.addEventListener('resize', moveInd);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
 
-/* ---------- manuscript in the margins ---------- */
-(function(){
-  const ms = $('#ms'); if (!ms) return;
-  const low = s => s.toLowerCase().replace(/σ(?=$|[^Ͱ-Ͽἀ-῿])/g, 'ς');
-  const minus = text => text.split(/\s+/).map(t => {
-    const p = splitTok(t); if (!p.core) return esc(p.pre + p.post);
-    const ns = nomen(p.core);
-    const br = /^[αεηιουω]/i.test(bare(p.core)) ? low(p.core.normalize('NFD').replace(/[\u0300\u0301\u0342]/g, '').normalize('NFC'))[0] : '';
-    const w = ns ? '<span class="ns">' + esc(br ? br + low(ns).slice(1) : low(ns)) + '</span>' : /^και[ὶί]?$|^καί$|^καὶ$/i.test(p.core) ? 'ϗ' : esc(low(p.core));
-    return esc(p.pre) + w + esc(p.post);
-  }).join(' ');
-  const para = id => {
-    const t = TEXTS.find(x => x.id === id); if (!t) return '';
-    const body = t.v.filter(v => v[1]).map(v => minus(v[1])).join(' ');
-    return '<p>' + body.replace(/^([^<\s])/, (m, c) => '<b>' + c.toUpperCase() + '</b>') + '</p>';
-  };
-  const col = (cls, ids) => '<div class="ms-col ' + cls + '"><div class="ms-in">' + ids.map(para).join('') + '</div></div>';
-  ms.innerHTML = col('ms-l', ['jn1', 'jn3', 'mt6', 'jn14', 'lk1', 'jn10']) + col('ms-r', ['ps50', 'ps90', 'phos', 'ps22', 'akath', 'is6', 'ps140']);
-  const ins = $$('.ms-in', ms);
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking || reduced() || getComputedStyle(ms).position !== 'fixed') return;
-    ticking = true;
-    requestAnimationFrame(() => { const y = -Math.min(scrollY * .08, innerHeight * .5); ins.forEach(el => { el.style.transform = 'translate3d(0,' + y + 'px,0)'; }); ticking = false; });
-  }, {passive:true});
-})();
-
 /* ---------- language switch ---------- */
 function applyLang(){
   root.setAttribute('lang', LANG);
@@ -5438,7 +5374,6 @@ function route(){
   $$('.tab').forEach(b => { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   closeGloss();
   if (tab === 'lessons') renderLessons(); else if (tab === 'texts') renderTexts(); else if (tab === 'vocab') renderVocab(); else if (tab === 'paleo') renderPaleo(); else renderTables();
-  updateStats();
   moveInd();
   replay(main, 'main-in');
 }
@@ -5457,8 +5392,7 @@ main.addEventListener('click', e => {
   if (t.hasAttribute('data-uncial')){ R.text = 'jn1'; R.mode = 'uncial'; if (location.hash === '#texts') route(); else location.hash = 'texts'; window.scrollTo(0, 0); return; }
   if (t.dataset.openText){ R.text = t.dataset.openText; R.mode = R.mode === 'uncial' ? 'side' : R.mode; if (location.hash === '#texts') route(); else location.hash = 'texts'; window.scrollTo(0, 0); return; }
   if (t.dataset.text){ R.text = t.dataset.text; renderTexts(); replay(main, 'main-in'); window.scrollTo(0, 0); return; }
-  if (t.hasAttribute('data-back')){ R.text = null; closeGloss(); renderTexts(); replay(main, 'main-in'); return; }
-  if (t.dataset.cat){ R.cat = t.dataset.cat; renderTexts(); replay($('.tlist'), 'main-in'); return; }
+  if (t.hasAttribute('data-back')){ R.text = null; closeGloss(); renderTexts(); replay(main, 'main-in'); window.scrollTo(0, 0); return; }
   if (t.hasAttribute('data-cs')){ R.cs = !R.cs; closeGloss(); renderTexts(); return; }
   if (t.dataset.mode){
     const prev = R.mode; R.mode = t.dataset.mode;
@@ -5473,6 +5407,11 @@ main.addEventListener('click', e => {
   if (t.dataset.toc){ const el = document.getElementById(t.dataset.toc); if (el) el.scrollIntoView({behavior:reduced() ? 'auto' : 'smooth', block:'start'}); return; }
   if (t.classList.contains('w')) return openGloss(t);
 });
+/* remember which text categories are open */
+main.addEventListener('toggle', e => {
+  const c = e.target.dataset.c; if (!c) return;
+  if (e.target.open) R.open.add(c); else R.open.delete(c);
+}, true);
 document.addEventListener('keydown', e => {
   if (!S){ if (e.key === 'Escape') closeGloss(); return; }
   if (e.key === 'Escape'){ closeSession(); return; }
