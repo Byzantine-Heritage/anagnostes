@@ -347,6 +347,9 @@ button.fc{cursor:pointer}
 button.fc:hover{background:var(--wash)}
 .fc .fg{font-family:var(--greek);font-size:clamp(1.7rem,7vw,2.6rem);line-height:1.25}
 .fc .fm{font-size:var(--fs-l);line-height:1.4}
+.fc .m1,.fc .m2,.cv-m .m1,.cv-m .m2{display:block}
+.fc .m2{margin-top:6px;font-size:var(--fs-m);color:var(--ink-2)}
+.cv-m .m1{color:var(--ink)}
 .fc hr{width:64px;border:0;border-top:1.5px solid var(--red);margin:0}
 .fc.flip{animation:fcFlip .3s var(--ease)}
 @keyframes fcFlip{from{transform:perspective(900px) rotateX(-70deg);opacity:.2}}
@@ -5130,6 +5133,9 @@ const GR_ABC = 'αβγδεζηθικλμνξοπρστυφχψω'.split('');
 const CORE_E = CORE.map((r, i) => ({id:String(i), g:r[0], pos:r[1], sub:!!r[2], en:r[3], ru:r[4], de:r[5], l:(bare(r[0]).toLowerCase().match(/[α-ω]/) || ['α'])[0]}));
 const CORE_Q = CORE_E.filter(e => e.pos !== 'form');
 const CM = e => LANG === 'ru' ? e.ru : LANG === 'de' ? e.de : e.en;
+/* cards and word list give two languages at once: the interface language, then English (or Russian in the English interface) */
+const L2 = () => LANG === 'en' ? 'ru' : 'en';
+const CM2 = e => '<span class="m1">' + rich(CM(e)) + '</span><span class="m2" lang="' + L2() + '">' + rich(e[L2()]) + '</span>';
 const POS_GROUP = {v:'v', n:'n', adj:'a'};
 const posG = p => POS_GROUP[p] || 'o';
 P.vk = P.vk || {}; P.vm = P.vm || {};
@@ -5192,7 +5198,7 @@ function startCards(gen){
 }
 function renderCard(it, open){
   const x = it.x, e = x.e, gm = x.dir === 'gm';
-  const face = g => g ? '<span class="fg" lang="grc">' + esc(e.g) + '</span>' : '<span class="fm">' + rich(CM(e)) + '</span>';
+  const face = g => g ? '<span class="fg" lang="grc">' + esc(e.g) + '</span>' : '<span class="fm">' + CM2(e) + '</span>';
   S.open = open;
   sInner.innerHTML = '<p class="label">' + esc(U('fcT')) + '</p><p class="s-prompt">' + esc(U(gm ? 'fcAskM' : 'fcAskG')) + '</p>' +
     (open ? '<div class="fc flip" id="fc" tabindex="-1">' + face(gm) + '<hr>' + face(!gm) + '</div>' : '<button class="fc" id="fc" type="button">' + face(gm) + '</button>') +
@@ -5260,12 +5266,12 @@ function drawVocabSetup(){
 function drawVocabList(){
   const el = $('#vlist'); if (!el) return;
   const q = (R.vq || '').trim(), qn = vnorm(q), ql = q.toLowerCase();
-  const list = !q ? CORE_E : CORE_E.filter(e => hasGreek(q) ? vnorm(e.g).includes(qn) : (CM(e) + ' ' + e.en).toLowerCase().includes(ql));
+  const list = !q ? CORE_E : CORE_E.filter(e => hasGreek(q) ? vnorm(e.g).includes(qn) : (CM(e) + ' ' + e[L2()]).toLowerCase().includes(ql));
   let h = '', cur = '';
   list.forEach(e => {
     if (e.l !== cur){ if (cur) h += '</ul>'; cur = e.l; h += '<h3 class="cv-h" id="cvh-' + cur + '">' + cur + '</h3><ul class="cvl">'; }
     const st = P.vm[e.id] ? ' m' : P.vk[e.id] ? ' k' : '';
-    h += '<li class="cv' + (e.sub ? ' sub' : '') + '"><span class="cv-g">' + esc(e.g) + '</span><span class="cv-m">' + rich(CM(e)) + '</span><i class="cv-s' + st + '" aria-hidden="true"></i></li>';
+    h += '<li class="cv' + (e.sub ? ' sub' : '') + '"><span class="cv-g">' + esc(e.g) + '</span><span class="cv-m">' + CM2(e) + '</span><i class="cv-s' + st + '" aria-hidden="true"></i></li>';
   });
   if (cur) h += '</ul>';
   el.innerHTML = h || '<p class="meta">' + esc(U('vNothing')) + '</p>';
