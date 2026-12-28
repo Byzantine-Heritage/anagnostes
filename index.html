@@ -4,23 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Ἀναγνώστης — Byzantine Greek on liturgical texts: lessons, Gospel and Septuagint readings with Church Slavonic parallel, core vocabulary, palaeography. RU / EN / DE.">
-<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#13110f" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%273%27%20fill%3D%27%23b02a1d%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23faf8f3%27%3E%3Cpath%20d%3D%27M11%206.5h14M11%205v3M25%205v3%27%20stroke-width%3D%271.6%27/%3E%3Cpath%20d%3D%27M10.5%2029L18%2010.5%2025.5%2029%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M13.6%2022.5h8.8%27%20stroke-width%3D%272.4%27/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%273%27%20fill%3D%27%23111111%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%3E%3Cpath%20d%3D%27M11%206.5h14M11%205v3M25%205v3%27%20stroke-width%3D%271.6%27/%3E%3Cpath%20d%3D%27M10.5%2029L18%2010.5%2025.5%2029%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M13.6%2022.5h8.8%27%20stroke-width%3D%272.4%27/%3E%3C/g%3E%3C/svg%3E">
 <title>Ἀναγνώστης</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Golos+Text:wght@400;500;600&family=Ponomar&display=swap">
 <style>
-/* Layout: one column, like a page of a service book. Lessons are its table of contents (πίναξ), texts are its readings. Ink on vellum; cinnabar is the only colour, used as scribes used it: initials, verse numbers, titla, and what you have chosen. Right/wrong stay ink fill / hatching. */
+/* Layout: one column, like a page of a service book. Lessons are its table of contents (πίναξ), texts are its readings. Black and white only: ink fill marks what is chosen or right, hatching marks what is wrong. */
 :root{
-  --paper:#faf8f3;
-  --ink:#1b1814;
-  --ink-2:#5b544b;
-  --ink-3:#736b60;
-  --rule:#e1dbcf;
-  --wash:#efeae0;
-  --red:#b02a1d;
+  --paper:#fff;
+  --ink:#111;
+  --ink-2:#525252;
+  --ink-3:#6b6b6b;
+  --rule:#dedede;
+  --wash:#f0f0f0;
   --greek:'Gentium Book Plus','Gentium Plus','Noto Serif','Palatino Linotype',Palatino,'Times New Roman',serif;
   --cs:'Ponomar','Ponomar Unicode','Monomakh','Noto Serif','Times New Roman',serif;
   --ui:'Golos Text','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
@@ -29,9 +28,9 @@
   --hatch:repeating-linear-gradient(135deg,var(--wash) 0 5px,var(--paper) 5px 10px);
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--paper:#13110f;--ink:#ebe5da;--ink-2:#afa699;--ink-3:#8c8478;--rule:#2c2823;--wash:#221f1b;--red:#e2654f;color-scheme:dark}
+  :root:not([data-theme="light"]){--paper:#111;--ink:#ededed;--ink-2:#ababab;--ink-3:#8a8a8a;--rule:#2d2d2d;--wash:#202020;color-scheme:dark}
 }
-:root[data-theme="dark"]{--paper:#13110f;--ink:#ebe5da;--ink-2:#afa699;--ink-3:#8c8478;--rule:#2c2823;--wash:#221f1b;--red:#e2654f;color-scheme:dark}
+:root[data-theme="dark"]{--paper:#111;--ink:#ededed;--ink-2:#ababab;--ink-3:#8a8a8a;--rule:#2d2d2d;--wash:#202020;color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -220,7 +219,7 @@ table.par td{font-size:1.05rem}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{appearance:none;font-family:var(--greek);font-size:1.2rem;line-height:1.3;padding:.35em .8em;border:1.5px solid var(--ink);background:var(--paper);border-radius:2px;cursor:pointer}
 .chip:hover{background:var(--wash)}
-.chip.sel{background:var(--ink);color:var(--paper)}
+.chip.sel{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .chip.ghost{border-style:dashed;border-color:var(--rule);color:transparent;pointer-events:none;background:transparent}
 .zone{min-height:3.6em;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;padding:10px 0;border-bottom:2px solid var(--ink)}
 .zone.ok{border-bottom-style:double;border-bottom-width:4px}
@@ -350,14 +349,13 @@ button.fc:hover{background:var(--wash)}
 .fc .m1,.fc .m2,.cv-m .m1,.cv-m .m2{display:block}
 .fc .m2{margin-top:6px;font-size:var(--fs-m);color:var(--ink-2)}
 .cv-m .m1{color:var(--ink)}
-.fc hr{width:64px;border:0;border-top:1.5px solid var(--red);margin:0}
+.fc hr{width:64px;border:0;border-top:1.5px solid var(--ink);margin:0}
 .fc.flip{animation:fcFlip .3s var(--ease)}
 @keyframes fcFlip{from{transform:perspective(900px) rotateX(-70deg);opacity:.2}}
 .fckeys{text-align:center}
 @media (hover:none){.fckeys{display:none}}
 
-/* ============ rubrication, vellum, motion ============ */
-/* Cinnabar marks what you have chosen and where you are (tabs, pressed controls, progress), plus what scribes rubricated: initials, verse numbers, titla. Ink marks actions; right/wrong stay ink/hatch. */
+/* ============ initials, motion ============ */
 .top{z-index:10}
 @media (max-width:719px){.top{position:relative}}
 @supports ((-webkit-backdrop-filter:blur(4px)) or (backdrop-filter:blur(4px))){
@@ -370,38 +368,20 @@ button.fc:hover{background:var(--wash)}
 /* tab indicator */
 .tabs{position:relative}
 .tab[aria-current="page"]{border-bottom-color:transparent}
-.tab-ind{position:absolute;left:0;top:0;height:2px;width:0;background:var(--red);pointer-events:none;opacity:0}
+.tab-ind{position:absolute;left:0;top:0;height:2px;width:0;background:var(--ink);pointer-events:none;opacity:0}
 .tab-ind.ready{opacity:1;transition:transform .42s var(--ease),width .42s var(--ease)}
 
-/* rubrics */
-.ns{text-decoration-color:var(--red)}
-.vn{color:var(--red)}
-.unit-n{color:var(--red)}
-.ini{color:var(--red);font-family:var(--greek);font-weight:700;font-size:1.85em;line-height:0;margin-right:.03em}
+.ini{font-family:var(--greek);font-weight:700;font-size:1.85em;line-height:0;margin-right:.03em}
 .vc .ini{font-family:var(--cs);font-weight:400}
-.s-bar i,.segs i.on,.vbar i{background:var(--red)}
-.segs i.on{border-color:var(--red)}
-.end-t{color:var(--red)}
-
-/* chosen state */
-.seg button[aria-pressed="true"]{background:var(--red);color:var(--paper)}
-.tog[aria-pressed="true"],.tog[aria-pressed="true"]:hover{background:var(--red);border-color:var(--red);color:var(--paper);opacity:1}
-.lang button[aria-pressed="true"]{background:var(--red);color:var(--paper)}
-.vletters button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--paper)}
-.opt.sel{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
-.opt.sel .k{background:var(--red);border-color:var(--red);color:var(--paper)}
-.chip.sel{background:var(--red);border-color:var(--red);color:var(--paper)}
-.mi.sel{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
-.w.on{background:var(--red);color:var(--paper)}
 
 /* verse of the day */
 .vod{display:grid;gap:12px;padding:6px 0 30px;margin-bottom:30px;border-bottom:1px solid var(--ink)}
-.band{height:12px;background:var(--red);
+.band{height:12px;background:var(--ink);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.3'%3E%3Cpath d='M0 6h5M19 6h5M12 1l6 5-6 5-6-5z'/%3E%3C/g%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3Ccircle cx='0' cy='6' r='1'/%3E%3Ccircle cx='24' cy='6' r='1'/%3E%3C/svg%3E") repeat-x 0 50%/24px 12px;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.3'%3E%3Cpath d='M0 6h5M19 6h5M12 1l6 5-6 5-6-5z'/%3E%3C/g%3E%3Ccircle cx='12' cy='6' r='1.6'/%3E%3Ccircle cx='0' cy='6' r='1'/%3E%3Ccircle cx='24' cy='6' r='1'/%3E%3C/svg%3E") repeat-x 0 50%/24px 12px}
 .vod-k{font-size:var(--fs-s);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 12px}
-.vod-k b{color:var(--red);font-weight:600}
-.vod-g{font-family:var(--greek);font-size:clamp(1.45rem,3.4vw,1.95rem);line-height:1.55;max-width:42ch;text-wrap:pretty}
+.vod-k b{color:var(--ink);font-weight:600}
+.vod-g{padding-top:.4em;font-family:var(--greek);font-size:clamp(1.45rem,3.4vw,1.95rem);line-height:1.55;max-width:42ch;text-wrap:pretty}
 .vod-c{font-family:var(--cs);font-size:1.3rem;line-height:1.6;color:var(--ink-2);max-width:48ch}
 .vod-t{color:var(--ink-2);max-width:62ch}
 .vod-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
