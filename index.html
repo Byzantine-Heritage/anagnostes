@@ -359,6 +359,15 @@ button.fc:hover{background:var(--wash)}
 .fckeys{text-align:center}
 @media (hover:none){.fckeys{display:none}}
 
+/* buttons and cards: Old Standard's hairlines get lost at button size, so these are set in its real bold.
+   GFS Didot has no bold, so Greek stays regular (never a faked bold) and is set larger instead. */
+.btn,.seg button,.lang button,.opt:not(.gk) .ot,.mi:not(.gk),.fc .fm{font-weight:700;-webkit-font-smoothing:auto}
+.btn{font-size:var(--fs-m)}
+.seg button{font-size:.95rem}
+.fc .m2{font-size:1.08rem}
+.opt.gk .ot,.mi.gk,.chip,.fc .fg{font-synthesis:none;-webkit-font-smoothing:auto}
+.opt.gk .ot,.mi.gk{font-size:1.35rem}
+
 /* ============ initials, motion ============ */
 .top{z-index:10}
 @media (max-width:859px){.top{position:relative}}
