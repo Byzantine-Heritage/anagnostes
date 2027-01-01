@@ -4600,7 +4600,7 @@ Object.assign(UI.ru, {
   vWords:'Какие слова', vAll:'Все', vLetters:'По буквам', vNew:'Ещё не угаданные', vMistakes:n => 'Мои ошибки (' + n + ')',
   vPos:'Часть речи', posV:'Глаголы', posN:'Существительные', posA:'Прилагательные', posO:'Прочие',
   vStart:n => 'Начать · ' + n + ' ' + ruPlural(n,'вопрос','вопроса','вопросов'), vPool:n => 'в выборке ' + n + ' ' + ruPlural(n,'слово','слова','слов'),
-  fcT:'Карточки', fcAgain:'Повторяем забытые', fcIntro:'Вспомните ответ, переверните карточку и честно отметьте, помнили ли вы слово. Счётчик считает все просмотренные карточки. Забытые вернутся после всего набора отдельным кругом со своим счётом, а выученные — через 1, 3, 7, 16 и 35 дней.',
+  fcT:'Карточки', fcAgain:'Повторяем забытые', errAgain:'Повторяем ошибки', fcIntro:'Вспомните ответ, переверните карточку и честно отметьте, помнили ли вы слово. Счётчик считает все просмотренные карточки. Забытые вернутся после всего набора отдельным кругом со своим счётом. Слова для набора берутся случайно из выбранных выше. Те, которым пора повториться (через 1, 3, 7, 16 и 35 дней), собирает кнопка «Повторить сегодня».',
   fcStart:n => 'Карточки · ' + n, fcDue:n => 'Повторить сегодня · ' + n, fcStat:(t,l) => 'В изучении: ' + t + ' · закреплено: ' + l,
   fcFlip:'Перевернуть', fcNo:'Не помню', fcYes:'Помню', fcAskM:'Что значит это слово?', fcAskG:'Как это по-гречески?',
   fcK1:'Пробел — перевернуть', fcK2:'1 — не помню, 2 или пробел — помню',
@@ -4617,7 +4617,7 @@ Object.assign(UI.en, {
   vWords:'Which words', vAll:'All', vLetters:'By letter', vNew:'Not yet known', vMistakes:n => 'My mistakes (' + n + ')',
   vPos:'Part of speech', posV:'Verbs', posN:'Nouns', posA:'Adjectives', posO:'Other',
   vStart:n => 'Start · ' + n + (n === 1 ? ' question' : ' questions'), vPool:n => n + (n === 1 ? ' word' : ' words') + ' selected',
-  fcT:'Flashcards', fcAgain:'Forgotten words again', fcIntro:'Recall the answer, turn the card over and mark honestly whether you knew the word. The counter counts every card you go through. Forgotten words come back after the whole set, in a round of their own with its own count; remembered ones after 1, 3, 7, 16 and 35 days.',
+  fcT:'Flashcards', fcAgain:'Forgotten words again', errAgain:'Mistakes again', fcIntro:'Recall the answer, turn the card over and mark honestly whether you knew the word. The counter counts every card you go through. Forgotten words come back after the whole set, in a round of their own with its own count. The set is a random pick from the words selected above. Words due for review (after 1, 3, 7, 16 and 35 days) are collected under “Review today”.',
   fcStart:n => 'Flashcards · ' + n, fcDue:n => 'Review today · ' + n, fcStat:(t,l) => 'Learning: ' + t + ' · well known: ' + l,
   fcFlip:'Turn over', fcNo:'Forgot', fcYes:'Knew it', fcAskM:'What does this word mean?', fcAskG:'What is this in Greek?',
   fcK1:'Space: turn over', fcK2:'1: forgot, 2 or space: knew it',
@@ -4634,7 +4634,7 @@ Object.assign(UI.de, {
   vWords:'Welche Wörter', vAll:'Alle', vLetters:'Nach Buchstaben', vNew:'Noch nicht gewusst', vMistakes:n => 'Meine Fehler (' + n + ')',
   vPos:'Wortart', posV:'Verben', posN:'Substantive', posA:'Adjektive', posO:'Andere',
   vStart:n => 'Starten · ' + n + (n === 1 ? ' Frage' : ' Fragen'), vPool:n => n + (n === 1 ? ' Wort' : ' Wörter') + ' ausgewählt',
-  fcT:'Karteikarten', fcAgain:'Vergessene Wörter noch einmal', fcIntro:'Überlegen Sie sich die Antwort, drehen Sie die Karte um und geben Sie ehrlich an, ob Sie das Wort wussten. Der Zähler zählt jede durchgesehene Karte. Vergessene Wörter kommen nach dem ganzen Satz in einer eigenen Runde mit eigener Zählung wieder, gewusste nach 1, 3, 7, 16 und 35 Tagen.',
+  fcT:'Karteikarten', fcAgain:'Vergessene Wörter noch einmal', errAgain:'Fehler noch einmal', fcIntro:'Überlegen Sie sich die Antwort, drehen Sie die Karte um und geben Sie ehrlich an, ob Sie das Wort wussten. Der Zähler zählt jede durchgesehene Karte. Vergessene Wörter kommen nach dem ganzen Satz in einer eigenen Runde mit eigener Zählung wieder. Der Satz wird zufällig aus den oben gewählten Wörtern gezogen. Fällige Wörter (nach 1, 3, 7, 16 und 35 Tagen) sammelt die Schaltfläche „Heute wiederholen“.',
   fcStart:n => 'Karteikarten · ' + n, fcDue:n => 'Heute wiederholen · ' + n, fcStat:(t,l) => 'Im Lernen: ' + t + ' · gefestigt: ' + l,
   fcFlip:'Umdrehen', fcNo:'Vergessen', fcYes:'Gewusst', fcAskM:'Was bedeutet dieses Wort?', fcAskG:'Wie heißt das auf Griechisch?',
   fcK1:'Leertaste: umdrehen', fcK2:'1: vergessen, 2 oder Leertaste: gewusst',
@@ -4956,7 +4956,7 @@ function renderIntro(){
   foot('<span class="meta">' + esc(U('tasks', S.total)) + '</span><button class="btn s-act" id="s-act" type="button">' + esc(U('begin')) + '</button>');
   $('#s-act').onclick = () => { S.state = 'q'; render(); };
 }
-function promptHead(x){ return '<p class="label">' + esc(x.label) + '</p><p class="s-prompt">' + rich(x.prompt) + '</p>'; }
+function promptHead(x){ return '<p class="label">' + esc((S.round > 1 ? U('errAgain') + ' · ' : '') + x.label) + '</p><p class="s-prompt">' + rich(x.prompt) + '</p>'; }
 function renderQ(){
   const it = cur(), x = it.x;
   S.ans = null; S.checked = false;
@@ -5065,9 +5065,9 @@ function check(skipped){
   if (skipped === true) ok = false;
   S.checked = true; S.lastOk = ok; it.tries++;
   if (x.vid != null) vocabMark(x.vid, ok, it.tries === 1);
-  if (ok){ S.done++; if (it.tries === 1) S.first++; }
-  else if (it.tries === 1){ S.queue.push(it); }
-  else { S.done++; }
+  S.done++;
+  if (ok){ if (it.tries === 1) S.first++; }
+  else if (it.tries === 1) S.missed.push(it);
   if (x.type === 'mc'){
     $$('.opt', sInner).forEach(b => { const v = x.opts[+b.dataset.opt]; b.disabled = true; if (v === x.a) b.classList.add('right'); else if (v === S.ans) b.classList.add('wrong'); });
   } else if (x.type === 'fill'){ drawSent(); $$('.chip', sInner).forEach(b => b.disabled = true); }
@@ -5084,9 +5084,19 @@ function feedback(ok, line, note){
   $('#s-act').focus({preventScroll:true});
 }
 function next(){
+  const last = cur();
   S.pos++;
-  if (S.pos >= S.queue.length){ S.state = 'end'; S.done = S.total = S.size; }
+  if (S.pos >= S.queue.length){
+    if (S.missed.length) nextRound(last);
+    else { S.state = 'end'; S.done = S.total = S.size; }
+  }
   render();
+}
+/* the counter runs over every item of a round; missed ones make up the next round, counted from zero */
+function nextRound(last){
+  const q = shuffle(S.missed);
+  if (q.length > 1 && q[0] === last) q.push(q.shift());
+  S.queue = q; S.missed = []; S.pos = 0; S.done = 0; S.total = q.length; S.round++;
 }
 function renderEnd(){
   const acc = S.size ? Math.round(100 * S.first / S.size) : 100;
@@ -5376,14 +5386,12 @@ const FC_DAYS = [0, 1, 3, 7, 16, 35];
 P.vc = P.vc || {};
 function dayPlus(n){ const d = new Date(); d.setDate(d.getDate() + n); return ds(d); }
 const fcIsDue = e => !!P.vc[e.id] && P.vc[e.id][1] <= ds(new Date());
-const fcByDate = (a, b) => P.vc[a.id][1] < P.vc[b.id][1] ? -1 : P.vc[a.id][1] > P.vc[b.id][1] ? 1 : 0;
 const fcDueAll = () => CORE_Q.filter(fcIsDue);
 const cardEx = e => ({type:'card', e, dir:VS.dir === 'mix' ? (Math.random() < .5 ? 'gm' : 'mg') : VS.dir});
-/* due cards first, then new ones, then those whose date has not come yet */
+/* a plain random sample of the selected words; the cards due today have a button of their own */
 function genCards(){
-  const pool = shuffle(vocabPool()), n = Math.min(Math.max(1, VS.count | 0), pool.length);
-  const seen = pool.filter(e => P.vc[e.id]).sort(fcByDate);
-  return shuffle(seen.filter(fcIsDue).concat(pool.filter(e => !P.vc[e.id]), seen.filter(e => !fcIsDue(e))).slice(0, n)).map(cardEx);
+  const pool = vocabPool(), n = Math.min(Math.max(1, VS.count | 0), pool.length);
+  return sample(pool, n).map(cardEx);
 }
 const genDue = () => shuffle(fcDueAll()).map(cardEx);
 function startCards(gen){
@@ -5415,15 +5423,7 @@ function cardMark(ok){
     if (!c || fcIsDue(it.x.e)){ const k = Math.min((c ? c[0] : 0) + 1, FC_DAYS.length - 1); P.vc[id] = [k, dayPlus(FC_DAYS[k])]; }
     if (it.tries === 1) S.first++;
   }
-  saveP();
-  if (S.pos === S.queue.length - 1 && S.missed.length) nextRound(it);
-  next();
-}
-/* the counter runs over every card of a round; forgotten cards make up the next round, counted from zero */
-function nextRound(last){
-  const q = shuffle(S.missed);
-  if (q.length > 1 && q[0] === last) q.push(q.shift());
-  S.queue = q; S.missed = []; S.pos = -1; S.done = 0; S.total = q.length; S.round++;
+  saveP(); next();
 }
 function cardKey(e){
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
